@@ -1,0 +1,13 @@
+{
+  "name": "Tor Onion Gateway",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "Tor Onion Gateway",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  },
+  "postStartCommand": "bash -lc 'nohup bash ./start.sh > /tmp/proxy2-start.log 2>&1 < /dev/null &'"
+}
